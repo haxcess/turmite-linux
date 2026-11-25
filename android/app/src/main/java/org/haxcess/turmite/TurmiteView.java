@@ -92,7 +92,7 @@ final class TurmiteView extends SurfaceView implements SurfaceHolder.Callback {
                     NativeEngine.destroy(engine);
                     engine = 0;
                     if (stopping) break;
-                    engine = NativeEngine.create(w, h, settings.ants, settings.divisor);
+                    engine = NativeEngine.create(w, h, settings.ants, settings.divisor, settings.mutation);
                     if (engine == 0) throw new IllegalStateException("Native engine initialization failed");
                     restarted = started;
                 }

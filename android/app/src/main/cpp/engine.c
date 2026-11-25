@@ -39,7 +39,8 @@ static void *worker(void *arg)
     }
 }
 
-AndroidEngine *android_engine_create(int width, int height, uint32_t seed, int ants, int divisor)
+AndroidEngine *android_engine_create(int width, int height, uint32_t seed, int ants, int divisor,
+                                     bool collision_mutation)
 {
     if (width < 16 || height < 16 || width > MAX_SIDE || height > MAX_SIDE) return NULL;
     if (ants < 2 || ants > 8 || divisor < 1 || divisor > 1000) return NULL;
@@ -62,6 +63,8 @@ AndroidEngine *android_engine_create(int width, int height, uint32_t seed, int a
     atomic_store(&engine->colony.active_population, (size_t)ants);
     if (scheduler_init(&engine->scheduler, &engine->colony, SCHED_WFQ, QUANTUM) != 0) goto fail;
     engine->scheduler_ready = true;
+    // Configure before the workers start, as scheduler.h requires.
+    engine->scheduler.collision_mutation = collision_mutation;
     scheduler_set_min_service(&engine->scheduler, MIN_SERVICE);
     scheduler_set_token_rate_divisor(&engine->scheduler, (uint32_t)divisor);
     engine->snapshot = malloc(engine->world.cells);
@@ -93,6 +96,19 @@ size_t android_engine_population(const AndroidEngine *engine)
 uint32_t android_engine_divisor(const AndroidEngine *engine)
 {
     return engine ? scheduler_get_token_rate_divisor(&engine->scheduler) : 0;
+}
+
+bool android_engine_collision_mutation(const AndroidEngine *engine)
+{
+    return engine && engine->scheduler.collision_mutation;
+}
+
+uint64_t android_engine_mutations(const AndroidEngine *engine)
+{
+    uint64_t count = 0;
+    if (engine) for (size_t i = 0; i < TURMITE_MAX_ANTS; ++i)
+        count += ant_mutation_count(&engine->colony, i);
+    return count;
 }
 
 uint64_t android_engine_instructions(const AndroidEngine *engine)

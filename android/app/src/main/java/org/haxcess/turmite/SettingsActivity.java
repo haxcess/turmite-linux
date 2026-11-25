@@ -7,6 +7,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
+import android.widget.Switch;
 import android.widget.TextView;
 import java.util.Locale;
 
@@ -29,6 +30,7 @@ public final class SettingsActivity extends Activity {
         slider(layout, R.string.divisor, SaverSettings.DIVISOR, 1, SaverSettings.MAX_DIVISOR, current.divisor, false);
         slider(layout, R.string.pixel_size, SaverSettings.PIXEL_SIZE, 1,
                 SaverSettings.MAX_PIXEL_SIZE, current.pixelSize, false);
+        toggle(layout, R.string.mutation, SaverSettings.MUTATION, current.mutation);
         TextView note = new TextView(this);
         note.setText(R.string.settings_note);
         layout.addView(note);
@@ -65,6 +67,19 @@ public final class SettingsActivity extends Activity {
         layout.addView(slider, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         return slider;
+    }
+
+    private void toggle(LinearLayout layout, int labelId, String key, boolean value) {
+        Switch toggle = new Switch(this);
+        toggle.setText(labelId);
+        toggle.setContentDescription(getString(labelId));
+        toggle.setMinimumHeight((int)(48 * getResources().getDisplayMetrics().density));
+        toggle.setFocusable(true);
+        toggle.setChecked(value);
+        toggle.setOnCheckedChangeListener((button, checked) ->
+                SaverSettings.preferences(SettingsActivity.this).edit().putBoolean(key, checked).apply());
+        layout.addView(toggle, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
     }
 
     private void updateLabel(TextView label, SeekBar bar, int labelId, int value, boolean tenths) {

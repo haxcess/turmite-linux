@@ -2,10 +2,10 @@
 #include <jni.h>
 
 JNIEXPORT jlong JNICALL Java_org_haxcess_turmite_NativeEngine_create(
-    JNIEnv *env, jclass type, jint width, jint height, jint ants, jint divisor)
+    JNIEnv *env, jclass type, jint width, jint height, jint ants, jint divisor, jboolean mutation)
 {
     (void)env; (void)type;
-    return (jlong)(intptr_t)android_engine_create(width, height, 0, ants, divisor);
+    return (jlong)(intptr_t)android_engine_create(width, height, 0, ants, divisor, mutation == JNI_TRUE);
 }
 
 JNIEXPORT jboolean JNICALL Java_org_haxcess_turmite_NativeEngine_frame(
