@@ -1,6 +1,6 @@
 # Waveshare ESP32-S3-Touch-LCD-7B
 
-This is an ESP32-S3/Xtensa target, not STM32. The independent `esp32/` ESP-IDF project compiles the shared `src/` simulation directly. The older `stm32/` scaffold remains for STM32 hardware.
+This is an ESP32-S3/Xtensa target. The independent `esp32/` ESP-IDF project compiles the shared `src/` simulation directly. 
 
 Hardware: ESP32-S3-WROOM-1-N16R8, 16 MB flash, 8 MB octal PSRAM, 1024×600 RGB565 IPS LCD, GT911 touch. This configuration is specifically for **7B**, not the 800×480 7 or 7C. LCD pins, 30 MHz pixel clock, timings and the address-0x24 I/O expander registers follow Waveshare's reference examples at commit `c652c902db607f7ffb376257393cfd7657aa6428`.
 
@@ -9,7 +9,7 @@ Hardware: ESP32-S3-WROOM-1-N16R8, 16 MB flash, 8 MB octal PSRAM, 1024×600 RGB56
 Use the prebuilt official `espressif/idf:v5.5.2` Docker image. No local ESP-IDF, Xtensa compiler, Python environment or Arduino installation is required. Run in a normal host terminal where Docker works (not inside an editor's isolated Flatpak terminal).
 
 ```sh
-cd /home/alex/Projects/turmite-linux
+cd turmite-linux
 docker version
 docker pull espressif/idf:v5.5.2
 sh esp32/container-build.sh build

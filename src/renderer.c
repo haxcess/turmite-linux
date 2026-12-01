@@ -1,14 +1,24 @@
 #include "renderer.h"
 #include "rng.h"
- 
-const uint32_t RENDER_BASE_PALETTE[TURMITE_COLORS] = { // From Solarized palette, https://ethanschoonover.com/solarized/
-    0x073642u, /* black */
-    0x586E75u, /* white */
-    0xDC322Fu, /* red */
-    0xB58900u, /* yellow */
-    0x859900u, /* green */
-    0x288BD2u  /* blue */
+
+const uint32_t RENDER_BASE_PALETTE[TURMITE_COLORS] = { // Color tetrad chosen from https://paletton.com/#uid=72P0D0koAb3g3hPkHeyt87pBV42 
+    0x001A00u,  // 0 - dark - background
+    0x581414u,  // 1 - red
+    0x0F2A38u,  // 2 - blue
+    0x104610u,  // 3 - green
+    0x583914u,  // 4 - yellow
+    0x397239u,  // 5 - bright
 };
+
+
+// const uint32_t RENDER_BASE_PALETTE[TURMITE_COLORS] = { // From Solarized palette, https://ethanschoonover.com/solarized/
+//     0x073642u, /* black */
+//     0x586E75u, /* white */
+//     0xDC322Fu, /* red */
+//     0xB58900u, /* yellow */
+//     0x859900u, /* green */
+//     0x288BD2u  /* blue */
+// };
 
 /* Hue in degrees, saturation/value in [0,1]; no libm dependency. */
 static uint32_t hsv_rgb(float hue, float saturation, float value)

@@ -5,11 +5,6 @@
 src/*.o
 src/*.d
 
-# Not tracking tests
-/tests/
-/tools/
-
-
 # working folders
 /patches/
 /turmite-dumps/

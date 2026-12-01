@@ -1,6 +1,13 @@
+# This is my Turmite. There are many like it, but this one is mine.
+
+This version of Langton's Ant runs multiple ant variants (turmites) at different speeds in a shared universe. 
+Designed as a graphical toy for Linux, ported to Android (TV, Tablet, Phone) as a functional screensaver, and ESP32 as a thing you would hang on the wall.
+Some HTML tools are included to facilitate creating/testing new turmites. 
+
 # Turmite Universe
 
-An academic art piece exploring multithreading, evolution, and cellular automata. Concurrent turmites draw on a shared six-color canvas. The implementation combines weighted scheduling, optional collision-driven rule mutation (`--collision-mutation`), batched execution, and constant-time collision lookup. Simulation runs independently of display refresh.
+An academic art piece exploring cellular automata, multithreading, and mutation. 
+Concurrent turmites draw on a shared six-color canvas. The implementation combines weighted scheduling, optional collision-driven rule mutation (`--collision-mutation`), batched execution, and constant-time collision lookup. Simulation runs independently of display refresh.
 
 ## Run
 
